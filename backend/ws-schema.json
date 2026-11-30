@@ -1,0 +1,645 @@
+{
+  "$defs": {
+    "AcknowledgementOutput": {
+      "properties": {
+        "client_msg_id": {
+          "title": "Client Msg Id",
+          "type": "string"
+        },
+        "question_turn_id": {
+          "title": "Question Turn Id",
+          "type": "string"
+        },
+        "attempt_id": {
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "session_version": {
+          "title": "Session Version",
+          "type": "integer"
+        },
+        "candidate_turn_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Candidate Turn Id"
+        }
+      },
+      "required": [
+        "client_msg_id",
+        "question_turn_id",
+        "attempt_id",
+        "session_version"
+      ],
+      "title": "AcknowledgementOutput",
+      "type": "object"
+    },
+    "CoverageDimension": {
+      "properties": {
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "status"
+      ],
+      "title": "CoverageDimension",
+      "type": "object"
+    },
+    "CoverageSummary": {
+      "properties": {
+        "assessed_topics": {
+          "default": 0,
+          "title": "Assessed Topics",
+          "type": "integer"
+        },
+        "planned_min_topics": {
+          "default": 0,
+          "title": "Planned Min Topics",
+          "type": "integer"
+        },
+        "ratio": {
+          "default": 0,
+          "title": "Ratio",
+          "type": "number"
+        },
+        "dimensions": {
+          "items": {
+            "$ref": "#/$defs/CoverageDimension"
+          },
+          "title": "Dimensions",
+          "type": "array"
+        },
+        "required_depth_satisfied": {
+          "default": false,
+          "title": "Required Depth Satisfied",
+          "type": "boolean"
+        }
+      },
+      "title": "CoverageSummary",
+      "type": "object"
+    },
+    "QuestionEventOutput": {
+      "properties": {
+        "finish_after_reply": {
+          "default": false,
+          "title": "Finish After Reply",
+          "type": "boolean"
+        },
+        "generation_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Generation Id"
+        },
+        "turn_id": {
+          "title": "Turn Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "session_version": {
+          "title": "Session Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "turn_id",
+        "text",
+        "kind",
+        "session_version"
+      ],
+      "title": "QuestionEventOutput",
+      "type": "object"
+    },
+    "SnapshotOutput": {
+      "properties": {
+        "dialogue_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dialogue Version"
+        },
+        "pending_control": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pending Control"
+        },
+        "current_task": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Current Task"
+        },
+        "thinking_until": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Thinking Until"
+        },
+        "thinking_extensions": {
+          "default": 0,
+          "title": "Thinking Extensions",
+          "type": "integer"
+        },
+        "finalization_deadline": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Finalization Deadline"
+        },
+        "clock_running": {
+          "default": true,
+          "title": "Clock Running",
+          "type": "boolean"
+        },
+        "system_wait_ms": {
+          "default": 0,
+          "title": "System Wait Ms",
+          "type": "integer"
+        },
+        "wall_elapsed_ms": {
+          "default": 0,
+          "title": "Wall Elapsed Ms",
+          "type": "integer"
+        },
+        "blocking_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Blocking Reason"
+        },
+        "clarification_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clarification Text"
+        },
+        "closing_after_reply": {
+          "default": false,
+          "title": "Closing After Reply",
+          "type": "boolean"
+        },
+        "session_kind": {
+          "default": "interview",
+          "title": "Session Kind",
+          "type": "string"
+        },
+        "experience_mode": {
+          "default": "practice",
+          "title": "Experience Mode",
+          "type": "string"
+        },
+        "interview_id": {
+          "title": "Interview Id",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "phase": {
+          "title": "Phase",
+          "type": "string"
+        },
+        "turn_state": {
+          "title": "Turn State",
+          "type": "string"
+        },
+        "session_version": {
+          "title": "Session Version",
+          "type": "integer"
+        },
+        "current_turn_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Current Turn Id"
+        },
+        "question_text": {
+          "title": "Question Text",
+          "type": "string"
+        },
+        "question_kind": {
+          "title": "Question Kind",
+          "type": "string"
+        },
+        "attempt_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attempt Id"
+        },
+        "attempt_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attempt Status"
+        },
+        "candidate_turn_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Candidate Turn Id"
+        },
+        "transcript": {
+          "items": {
+            "$ref": "#/$defs/TurnOutput"
+          },
+          "title": "Transcript",
+          "type": "array"
+        },
+        "elapsed_ms": {
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "duration_min": {
+          "title": "Duration Min",
+          "type": "integer"
+        },
+        "topic_index": {
+          "title": "Topic Index",
+          "type": "integer"
+        },
+        "topic_total": {
+          "title": "Topic Total",
+          "type": "integer"
+        },
+        "answer_mode": {
+          "enum": [
+            "voice",
+            "text"
+          ],
+          "title": "Answer Mode",
+          "type": "string"
+        },
+        "coverage_summary": {
+          "$ref": "#/$defs/CoverageSummary"
+        },
+        "pending_action": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pending Action"
+        },
+        "waiting_started_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Waiting Started At"
+        },
+        "retry_deadline": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retry Deadline"
+        },
+        "error_message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error Message"
+        }
+      },
+      "required": [
+        "interview_id",
+        "status",
+        "phase",
+        "turn_state",
+        "session_version",
+        "question_text",
+        "question_kind",
+        "transcript",
+        "elapsed_ms",
+        "duration_min",
+        "topic_index",
+        "topic_total",
+        "answer_mode",
+        "coverage_summary"
+      ],
+      "title": "SnapshotOutput",
+      "type": "object"
+    },
+    "TurnOutput": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "role": {
+          "enum": [
+            "interviewer",
+            "candidate"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "topic_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Topic Id"
+        },
+        "question_turn_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Question Turn Id"
+        },
+        "attempt_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attempt Id"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "content": {
+          "title": "Content",
+          "type": "string"
+        },
+        "revision": {
+          "default": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "original_content": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Original Content"
+        },
+        "input_mode": {
+          "anyOf": [
+            {
+              "enum": [
+                "voice",
+                "text"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Mode"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "audio_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Audio Ms"
+        },
+        "audio_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Audio Url"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "interrupted": {
+          "default": false,
+          "title": "Interrupted",
+          "type": "boolean"
+        },
+        "supersedes_turn_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supersedes Turn Id"
+        }
+      },
+      "required": [
+        "id",
+        "seq",
+        "role",
+        "kind",
+        "content",
+        "created_at"
+      ],
+      "title": "TurnOutput",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "Type",
+      "type": "string"
+    },
+    "seq": {
+      "title": "Seq",
+      "type": "integer"
+    },
+    "data": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SnapshotOutput"
+        },
+        {
+          "$ref": "#/$defs/AcknowledgementOutput"
+        },
+        {
+          "$ref": "#/$defs/QuestionEventOutput"
+        },
+        {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      ],
+      "title": "Data"
+    }
+  },
+  "required": [
+    "type",
+    "seq",
+    "data"
+  ],
+  "title": "ServerMessageOutput",
+  "type": "object"
+}

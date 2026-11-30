@@ -1,0 +1,25 @@
+.picker {
+  min-width: 0;
+  gap: 8px;
+}
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+.controls select,
+.controls input {
+  min-width: 0;
+}
+@media (max-width: 480px) {
+  .controls {
+    grid-template-columns: 1fr;
+  }
+  .controls button {
+    justify-self: start;
+  }
+  .picker select {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,158 @@
+name: verify
+on:
+  push:
+  pull_request:
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: interview
+          POSTGRES_DB: interview_test
+          # 此作业的临时容器仅开放回环端口，不需要仓库密钥即可验证外部 PR。
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 127.0.0.1:5432:5432
+        options: >-
+          --health-cmd "pg_isready -U interview -d interview_test"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 127.0.0.1:6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql+asyncpg://interview@127.0.0.1:5432/interview_test
+      TEST_REDIS_URL: redis://127.0.0.1:6379/15
+      DATABASE_URL: postgresql+asyncpg://interview@127.0.0.1:5432/interview_test
+      REDIS_URL: redis://127.0.0.1:6379/15
+      DATA_DIR: /tmp/interview-contract-data
+      ENVIRONMENT: test
+      MOCK_LLM: "true"
+      TASK_BACKEND: disabled
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check tracked files against .gitignore
+        run: |
+          ignored=$(git -c core.quotepath=false ls-files --cached --ignored --exclude-per-directory=.gitignore)
+          if [ -n "$ignored" ]; then
+            printf '请从 Git 索引移除以下已忽略的文件：\n%s\n' "$ignored"
+            exit 1
+          fi
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.20"
+      - name: Install
+        working-directory: backend
+        run: uv sync --frozen --python 3.12
+      - name: Check
+        working-directory: backend
+        run: |
+          uv run python scripts/check_architecture.py
+          uv run ruff check app tests alembic
+          uv run mypy app
+      - name: Test PostgreSQL and Redis
+        run: bash scripts/test-backend.sh -q
+      - name: Export API contract
+        working-directory: backend
+        run: |
+          uv run python ../scripts/export-openapi.py
+          uv run python scripts/export_ws_schema.py
+          git diff --exit-code openapi.json ws-schema.json
+      - name: Build API image
+        run: docker build -t mock-interview-api:test backend
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: "11.25.0"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - name: Install
+        working-directory: frontend
+        run: pnpm install --frozen-lockfile
+      - name: Check
+        working-directory: frontend
+        run: |
+          pnpm gen:api
+          pnpm gen:ws
+          git diff --exit-code src/shared/contracts/generated
+          pnpm lint
+          pnpm typecheck
+          pnpm test
+          pnpm build
+      - name: Build web image
+        run: docker build -t mock-interview-web:test frontend
+  browser:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: interview
+          POSTGRES_DB: interview_e2e_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 127.0.0.1:5432:5432
+        options: >-
+          --health-cmd "pg_isready -U interview -d interview_e2e_test"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 127.0.0.1:6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+asyncpg://interview@127.0.0.1:5432/interview_e2e_test
+      REDIS_URL: redis://127.0.0.1:6379/15
+      DATA_DIR: /tmp/interview-e2e-data
+      ENVIRONMENT: test
+      MOCK_LLM: "true"
+      TASK_BACKEND: celery
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: pnpm/action-setup@v4
+        with:
+          version: "11.25.0"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Prepare isolated browser environment
+        run: |
+          cd backend
+          uv sync --frozen --python 3.12
+          mkdir -p "$DATA_DIR"
+          uv run --frozen alembic upgrade head
+          uv run --frozen alembic check
+          uv run --frozen celery -A app.workers.celery_app:celery worker --beat --loglevel=INFO --concurrency=2 --schedule "$DATA_DIR/celerybeat-schedule" > /tmp/interview-worker.log 2>&1 &
+          uv run --frozen uvicorn app.main:app --host 127.0.0.1 --port 8001 --no-access-log > /tmp/interview-api.log 2>&1 &
+          cd ../frontend
+          pnpm install --frozen-lockfile
+          pnpm exec playwright install --with-deps chromium
+          pnpm build
+          pnpm start > /tmp/interview-web.log 2>&1 &
+          node -e 'const retry = async () => { for (let i=0; i<60; i++) { try { const r=await fetch("http://localhost:3000/api/v1/health"); if(r.ok) return; } catch {} await new Promise(r=>setTimeout(r,1000)); } process.exit(1); }; retry();'
+      - name: Run browser journeys
+        working-directory: frontend
+        run: pnpm test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure() && github.event.repository.private
+        with:
+          name: browser-diagnostics
+          path: |
+            frontend/test-results
+            /tmp/interview-api.log
+            /tmp/interview-worker.log
+            /tmp/interview-web.log

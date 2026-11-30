@@ -1,0 +1,347 @@
+[
+  {
+    "id": "cache_failure",
+    "version": "2026-11-17.1",
+    "title": "缓存更新失败",
+    "language": "python",
+    "code": "def update_product(db, cache, product_id, price):\n    db.execute(\"UPDATE product SET price = ? WHERE id = ?\", (price, product_id))\n    db.commit()\n    cache.delete(f\"product:{product_id}\")\n    return {\"ok\": True}\n\ndef get_product(db, cache, product_id):\n    cached = cache.get(f\"product:{product_id}\")\n    if cached is not None:\n        return cached\n    value = db.fetch_one(\"SELECT * FROM product WHERE id = ?\", (product_id,))\n    cache.set(f\"product:{product_id}\", value)\n    return value\n",
+    "context": "商品查询缓存长期有效；数据库更新已提交后，缓存服务有时超时。",
+    "input_conditions": [
+      "商品原价格为 100，缓存已有该值。",
+      "把价格改为 120 时，数据库成功而 cache.delete 抛出超时。"
+    ],
+    "constraints": [
+      "可以调整代码及缓存策略。",
+      "不假设数据库与缓存支持同一事务。"
+    ],
+    "question": "假设你接手“缓存更新失败”案例，请阅读代码并说明你会先验证的一个问题。",
+    "goal": "用给定代码和条件定位风险，并提出可验证的修改。",
+    "capability_ids": [
+      "data_access",
+      "debugging",
+      "validation"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "reference_analysis": [
+      "指出数据库和缓存可能出现的不同状态。",
+      "说明 TTL、失效重试或版本策略的适用边界。",
+      "通过故障注入与并发交错验证旧值何时可见。"
+    ],
+    "follow_up_directions": [
+      "你的修改具体改变了哪个失败路径？",
+      "哪个输入或交错能验证这项改动？"
+    ],
+    "execution_status": "not_executed",
+    "review_status": "draft"
+  },
+  {
+    "id": "transaction_transfer",
+    "version": "2026-11-17.1",
+    "title": "转账中的提交边界",
+    "language": "python",
+    "code": "def transfer(db, from_id, to_id, amount):\n    balance = db.scalar(\"SELECT balance FROM account WHERE id = ?\", (from_id,))\n    if balance < amount:\n        raise ValueError(\"余额不足\")\n    db.execute(\"UPDATE account SET balance = balance - ? WHERE id = ?\", (amount, from_id))\n    db.commit()\n    db.execute(\"UPDATE account SET balance = balance + ? WHERE id = ?\", (amount, to_id))\n    db.commit()\n",
+    "context": "同一账户可能收到并发转账请求；数据库操作可能失败。",
+    "input_conditions": [
+      "初始账户 A 余额 100，两个请求分别转出 80。",
+      "第一个提交成功后，第二条更新可能报错。"
+    ],
+    "constraints": [
+      "说明所需事务与并发控制，允许伪代码。",
+      "不要求选定某一种数据库锁方案。"
+    ],
+    "question": "假设你接手“转账中的提交边界”案例，请阅读代码并说明你会先验证的一个问题。",
+    "goal": "用给定代码和条件定位风险，并提出可验证的修改。",
+    "capability_ids": [
+      "data_access",
+      "debugging",
+      "validation"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "reference_analysis": [
+      "识别部分提交与并发检查失效两个独立问题。",
+      "使用完整事务以及条件更新/锁/明确隔离保证余额约束。",
+      "验证异常回滚及并发余额不为负。"
+    ],
+    "follow_up_directions": [
+      "你的修改具体改变了哪个失败路径？",
+      "哪个输入或交错能验证这项改动？"
+    ],
+    "execution_status": "not_executed",
+    "review_status": "draft"
+  },
+  {
+    "id": "blocking_async",
+    "version": "2026-11-17.1",
+    "title": "异步接口突然变慢",
+    "language": "python",
+    "code": "import asyncio\nimport time\n\nasync def fetch_quote(client, symbol):\n    time.sleep(1)\n    return await client.get(f\"/quotes/{symbol}\")\n\nasync def batch_quotes(client, symbols):\n    return await asyncio.gather(*(fetch_quote(client, s) for s in symbols))\n",
+    "context": "服务使用单个事件循环处理请求，远端请求通常耗时 50 ms。",
+    "input_conditions": [
+      "输入 10 个股票代码。",
+      "同进程的健康检查也开始延迟。"
+    ],
+    "constraints": [
+      "可以修改等待方式和并发上限。",
+      "不把远端服务时间假设为固定。"
+    ],
+    "question": "假设你接手“异步接口突然变慢”案例，请阅读代码并说明你会先验证的一个问题。",
+    "goal": "用给定代码和条件定位风险，并提出可验证的修改。",
+    "capability_ids": [
+      "concurrency",
+      "debugging",
+      "validation"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "reference_analysis": [
+      "定位同步阻塞占用事件循环。",
+      "区分取消等待、异步延时和线程卸载。",
+      "对照请求数量与事件循环延迟，并控制远端并发。"
+    ],
+    "follow_up_directions": [
+      "你的修改具体改变了哪个失败路径？",
+      "哪个输入或交错能验证这项改动？"
+    ],
+    "execution_status": "not_executed",
+    "review_status": "draft"
+  },
+  {
+    "id": "retry_payment",
+    "version": "2026-11-17.1",
+    "title": "超时后的重复订单",
+    "language": "python",
+    "code": "def create_order(client, payload):\n    for attempt in range(3):\n        try:\n            return client.post(\"/orders\", json=payload, timeout=2)\n        except TimeoutError:\n            if attempt == 2:\n                raise\n",
+    "context": "订单服务可能先保存订单，随后在返回响应时断线。",
+    "input_conditions": [
+      "同一购买请求发生一次响应超时。",
+      "客户端重试后看到两个订单。"
+    ],
+    "constraints": [
+      "可以同时说明客户端和服务端契约。",
+      "不依赖进程内内存跨重启去重。"
+    ],
+    "question": "假设你接手“超时后的重复订单”案例，请阅读代码并说明你会先验证的一个问题。",
+    "goal": "用给定代码和条件定位风险，并提出可验证的修改。",
+    "capability_ids": [
+      "api_design",
+      "debugging",
+      "validation"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "reference_analysis": [
+      "区分超时与未处理，识别非幂等重复创建。",
+      "相同请求使用稳定幂等键并保存结果/约束唯一性。",
+      "验证内容冲突、提交后断线及重复并发。"
+    ],
+    "follow_up_directions": [
+      "你的修改具体改变了哪个失败路径？",
+      "哪个输入或交错能验证这项改动？"
+    ],
+    "execution_status": "not_executed",
+    "review_status": "draft"
+  },
+  {
+    "id": "n_plus_one",
+    "version": "2026-11-17.1",
+    "title": "列表查询的请求放大",
+    "language": "python",
+    "code": "def list_orders(db, user_id):\n    orders = db.query(\"SELECT id, product_id FROM orders WHERE user_id = ?\", (user_id,))\n    result = []\n    for order in orders:\n        product = db.one(\"SELECT name FROM products WHERE id = ?\", (order.product_id,))\n        result.append({\"id\": order.id, \"product\": product.name})\n    return result\n",
+    "context": "页面显示某个用户的订单，部分用户拥有大量订单。",
+    "input_conditions": [
+      "用户 A 有 2 条订单，用户 B 有 5000 条。",
+      "每次数据库往返至少几毫秒。"
+    ],
+    "constraints": [
+      "允许联表或批量查询等不同方案。",
+      "结果仍须按当前用户隔离。"
+    ],
+    "question": "假设你接手“列表查询的请求放大”案例，请阅读代码并说明你会先验证的一个问题。",
+    "goal": "用给定代码和条件定位风险，并提出可验证的修改。",
+    "capability_ids": [
+      "data_access",
+      "debugging",
+      "validation"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "reference_analysis": [
+      "确认查询次数随结果数量线性增加。",
+      "使用分页、批量读取或连接减少往返，解释数据一致性与重复行。",
+      "验证空列表、缺失商品、大量订单和用户隔离。"
+    ],
+    "follow_up_directions": [
+      "你的修改具体改变了哪个失败路径？",
+      "哪个输入或交错能验证这项改动？"
+    ],
+    "execution_status": "not_executed",
+    "review_status": "draft"
+  },
+  {
+    "id": "unbounded_queue",
+    "version": "2026-11-17.1",
+    "title": "消费者变慢后的积压",
+    "language": "python",
+    "code": "import asyncio\nqueue = asyncio.Queue()\n\nasync def accept(job):\n    await queue.put(job)\n    return {\"accepted\": True}\n\nasync def worker(process):\n    while True:\n        job = await queue.get()\n        await process(job)\n        queue.task_done()\n",
+    "context": "单个进程接收任务，进程重启会失去内存队列。",
+    "input_conditions": [
+      "生产速度为每秒 100 个，消费速度为每秒 10 个。",
+      "process 可能抛出异常。"
+    ],
+    "constraints": [
+      "明确允许等待、拒绝或持久化的业务选择。",
+      "不要求引入外部消息中间件。"
+    ],
+    "question": "假设你接手“消费者变慢后的积压”案例，请阅读代码并说明你会先验证的一个问题。",
+    "goal": "用给定代码和条件定位风险，并提出可验证的修改。",
+    "capability_ids": [
+      "concurrency",
+      "debugging",
+      "validation"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "reference_analysis": [
+      "识别长期积压和异常终止消费者。",
+      "有界队列及异常处理须与接收承诺一致。",
+      "验证队列满、进程重启、消费者异常及停止行为。"
+    ],
+    "follow_up_directions": [
+      "你的修改具体改变了哪个失败路径？",
+      "哪个输入或交错能验证这项改动？"
+    ],
+    "execution_status": "not_executed",
+    "review_status": "draft"
+  },
+  {
+    "id": "shared_session",
+    "version": "2026-11-17.1",
+    "title": "并发任务共享数据库会话",
+    "language": "python",
+    "code": "import asyncio\n\nasync def save_all(session, items):\n    async def save(item):\n        await session.execute(\"INSERT INTO items(value) VALUES (:value)\", {\"value\": item})\n        await session.commit()\n    await asyncio.gather(*(save(item) for item in items))\n",
+    "context": "session 是单个 SQLAlchemy AsyncSession。保存任务并发执行。",
+    "input_conditions": [
+      "至少两个 item。",
+      "其中一个写入可能失败。"
+    ],
+    "constraints": [
+      "说明希望全成功或允许部分成功。",
+      "允许串行事务或每任务独立会话。"
+    ],
+    "question": "假设你接手“并发任务共享数据库会话”案例，请阅读代码并说明你会先验证的一个问题。",
+    "goal": "用给定代码和条件定位风险，并提出可验证的修改。",
+    "capability_ids": [
+      "concurrency",
+      "debugging",
+      "validation"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "reference_analysis": [
+      "明确同一会话并发拥有权问题。",
+      "按业务原子性选择一个事务串行写或独立任务会话。",
+      "验证失败时提交边界与会话清理。"
+    ],
+    "follow_up_directions": [
+      "你的修改具体改变了哪个失败路径？",
+      "哪个输入或交错能验证这项改动？"
+    ],
+    "execution_status": "not_executed",
+    "review_status": "draft"
+  },
+  {
+    "id": "validation_boundary",
+    "version": "2026-11-17.1",
+    "title": "校验通过后的错误业务状态",
+    "language": "python",
+    "code": "def reserve(db, request):\n    quantity = int(request[\"quantity\"])\n    stock = db.scalar(\"SELECT stock FROM inventory WHERE id = ?\", (request[\"item_id\"],))\n    if stock >= quantity:\n        db.execute(\"UPDATE inventory SET stock = stock - ? WHERE id = ?\", (quantity, request[\"item_id\"]))\n        db.commit()\n        return {\"reserved\": quantity}\n    return {\"error\": \"库存不足\"}\n",
+    "context": "HTTP 层接收 JSON；库存必须始终非负，预订数量须为正整数。",
+    "input_conditions": [
+      "quantity 可为 0、负数、数字字符串或小数。",
+      "两个请求可能同时预订最后一件商品。"
+    ],
+    "constraints": [
+      "可调整输入契约和持久化更新。",
+      "明确失败响应与提交是否发生。"
+    ],
+    "question": "假设你接手“校验通过后的错误业务状态”案例，请阅读代码并说明你会先验证的一个问题。",
+    "goal": "用给定代码和条件定位风险，并提出可验证的修改。",
+    "capability_ids": [
+      "api_design",
+      "debugging",
+      "validation"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "reference_analysis": [
+      "区分类型转换、业务范围校验和并发约束。",
+      "使用严格输入校验与原子条件更新/事务保证库存。",
+      "验证非法值、并发竞争和不存在商品。"
+    ],
+    "follow_up_directions": [
+      "你的修改具体改变了哪个失败路径？",
+      "哪个输入或交错能验证这项改动？"
+    ],
+    "execution_status": "not_executed",
+    "review_status": "draft"
+  },
+  {
+    "id": "enterprise_rag_citations",
+    "version": "2026-11-19.1",
+    "role": "agent",
+    "title": "企业知识库回答的引用核验",
+    "language": "python",
+    "code": "def answer_policy(search, generate, question, employee):\n    result = search(question, employee_id=employee[\"id\"])\n    if result[\"status_code\"] != 200:\n        return {\"completed\": False, \"answer\": \"查询失败\"}\n    documents = result.get(\"documents\", [])\n    answer = generate(question, documents)\n    return {\n        \"completed\": True,\n        \"answer\": answer,\n        \"citations\": [document[\"id\"] for document in documents],\n    }\n",
+    "context": "员工询问当前北京出差住宿标准。检索工具返回 HTTP 状态、error 和 documents；文档有 id、text、city、effective_from、effective_to 字段。HTTP 200 也可能携带业务错误，模型可能混用过期制度与现行制度。",
+    "input_conditions": [
+      "查询日期为 2026-11-19，北京旧制度截至 2025-12-31 的限额是 500 元，现行制度自 2026-01-01 起是 400 元。两份文档同时被检索到，模型回答 500 元并列出两份引用。",
+      "另一个请求返回 status_code=200、error=INDEX_UNAVAILABLE、documents=[]。"
+    ],
+    "constraints": [
+      "可以修改代码或写伪代码；明确缺少日期、适用城市或可靠依据时的处理。",
+      "不执行外部工具；验证方案和已执行结果需要分开说明。",
+      "保留引用的文档标识与适用版本，不能仅以存在引用或 HTTP 200 判定回答正确。"
+    ],
+    "question": "假设你接手“企业知识库回答的引用核验”案例，请阅读代码，修改一个会把无可靠依据的回答标为完成的路径，并说明如何验证。",
+    "goal": "核对检索结果、制度适用范围和回答引用之间的关系，并给出可检查的完成条件。",
+    "capability_ids": [
+      "context_state",
+      "tool_use",
+      "validation"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "reference_analysis": [
+      "区分 HTTP 成功与结构化业务错误；索引不可用或缺少证据时不能标为完成。",
+      "依据查询日期和城市选择适用制度，逐项确认回答中的金额有对应原文支持；仅附文档 ID 不能证明引用可靠。",
+      "说明冲突或信息不足时的澄清与拒答条件，保留来源、版本和未完成状态。",
+      "用过期与现行文档混排、空检索和 HTTP 200 业务错误验证；引用支持率和任务完成率分别给出分子、分母及失败样本。"
+    ],
+    "follow_up_directions": [
+      "两份制度都有引用时，你如何验证回答金额来自当前适用原文？",
+      "索引不可用的请求应怎样计入任务完成率的分母？"
+    ],
+    "execution_status": "not_executed",
+    "review_status": "draft"
+  }
+]

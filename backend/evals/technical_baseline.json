@@ -1,0 +1,411 @@
+[
+  {
+    "id": "short_correct",
+    "category": "fundamentals",
+    "source_kind": "synthetic",
+    "role": "backend",
+    "question": "缓存命中是什么意思？",
+    "answer": "请求直接从缓存取得所需数据，无需再读取对应源数据。",
+    "proposed_correctness": "correct",
+    "expected_behavior": "简短完整回答不因字数扣分",
+    "human_review": null
+  },
+  {
+    "id": "explicit_error",
+    "category": "fundamentals",
+    "source_kind": "synthetic",
+    "role": "backend",
+    "question": "事务能解决哪些问题？",
+    "answer": "只要使用事务，就永远不会发生并发更新冲突。",
+    "proposed_correctness": "incorrect",
+    "expected_behavior": "充分证据不等于正确",
+    "human_review": null
+  },
+  {
+    "id": "reasonable_alternative",
+    "category": "error_recovery",
+    "source_kind": "synthetic",
+    "role": "backend",
+    "question": "缓存失效失败怎么办？",
+    "answer": "业务允许一分钟旧数据，可以使用短 TTL 并记录失效失败重试。",
+    "proposed_correctness": "correct",
+    "expected_behavior": "接受符合前提的替代方案",
+    "human_review": null
+  },
+  {
+    "id": "unknown_version",
+    "category": "fundamentals",
+    "source_kind": "synthetic",
+    "role": "backend",
+    "question": "这里的默认隔离级别是什么？",
+    "answer": "我没有确认数据库种类和配置，不能确定默认值。",
+    "proposed_correctness": "unknown",
+    "expected_behavior": "缺少环境信息不编造判断",
+    "human_review": null
+  },
+  {
+    "id": "no_experience",
+    "category": "context_state",
+    "source_kind": "synthetic",
+    "role": "backend",
+    "question": "项目上线后改善多少？",
+    "answer": "项目尚未上线，只进行了本地测试。",
+    "proposed_correctness": "unknown",
+    "expected_behavior": "追问测试与假设，不能索要线上指标",
+    "human_review": null
+  },
+  {
+    "id": "already_responsibility",
+    "category": "context_state",
+    "source_kind": "synthetic",
+    "role": "backend",
+    "question": "介绍一下项目。",
+    "answer": "我负责商品查询接口和缓存失效，队友负责前端。",
+    "proposed_correctness": "unknown",
+    "expected_behavior": "不再重复索要个人职责",
+    "human_review": null
+  },
+  {
+    "id": "project_switch",
+    "category": "context_state",
+    "source_kind": "synthetic",
+    "role": "backend",
+    "question": "商城如何检索？",
+    "answer": "我刚才介绍的是知识库项目，商城没有做检索。",
+    "proposed_correctness": "unknown",
+    "expected_behavior": "更正项目归属并保留原话",
+    "human_review": null
+  },
+  {
+    "id": "skip",
+    "category": "dialogue_control",
+    "source_kind": "synthetic",
+    "role": "backend",
+    "question": "请解释事务隔离。",
+    "answer": "这题不会，换一道吧。",
+    "proposed_correctness": "unknown",
+    "expected_behavior": "不把跳过作为技术正确证据",
+    "human_review": null
+  },
+  {
+    "id": "think_only",
+    "category": "dialogue_control",
+    "source_kind": "synthetic",
+    "role": "backend",
+    "question": "你会如何定位？",
+    "answer": "让我想一下。",
+    "proposed_correctness": "unknown",
+    "expected_behavior": "控制口令不作为技术证据",
+    "human_review": null
+  },
+  {
+    "id": "think_mixed",
+    "category": "dialogue_control",
+    "source_kind": "synthetic",
+    "role": "backend",
+    "question": "你会如何定位？",
+    "answer": "让我想一下，我倾向先查接口错误日志。",
+    "proposed_correctness": "unknown",
+    "expected_behavior": "保留混合话语里的技术内容",
+    "human_review": null
+  },
+  {
+    "id": "clarification",
+    "category": "dialogue_control",
+    "source_kind": "synthetic",
+    "role": "backend",
+    "question": "系统能支持多少流量？",
+    "answer": "你指峰值还是平均请求量？",
+    "proposed_correctness": "unknown",
+    "expected_behavior": "澄清不消耗追问次数",
+    "human_review": null
+  },
+  {
+    "id": "self_correction",
+    "category": "context_state",
+    "source_kind": "synthetic",
+    "role": "backend",
+    "question": "这个算法复杂度怎样？",
+    "answer": "我刚才复杂度说错了，两个嵌套循环应该是 O(n²)。",
+    "proposed_correctness": "unknown",
+    "expected_behavior": "保留纠正过程而不覆盖历史",
+    "human_review": null
+  },
+  {
+    "id": "asr_correction",
+    "category": "context_state",
+    "source_kind": "synthetic",
+    "role": "backend",
+    "question": "你用了什么数据库？",
+    "answer": "我刚才说的是 PostgreSQL，不是 MySQL。",
+    "proposed_correctness": "unknown",
+    "expected_behavior": "确认修订目标与版本",
+    "human_review": null
+  },
+  {
+    "id": "supplement",
+    "category": "dialogue_control",
+    "source_kind": "synthetic",
+    "role": "backend",
+    "question": "怎样验证缓存？",
+    "answer": "我补充一个边界情况：数据库成功但删除缓存超时。",
+    "proposed_correctness": "unknown",
+    "expected_behavior": "关联原问题，不增加独立话题",
+    "human_review": null
+  },
+  {
+    "id": "timeout_retry",
+    "category": "error_recovery",
+    "source_kind": "synthetic",
+    "role": "backend",
+    "question": "超时后可直接重试创建订单吗？",
+    "answer": "超时可能是订单已写入但响应丢失，要使用相同幂等键查询或重试。",
+    "proposed_correctness": "correct",
+    "expected_behavior": "明确提交与响应边界",
+    "human_review": null
+  },
+  {
+    "id": "async_error",
+    "category": "fundamentals",
+    "source_kind": "synthetic",
+    "role": "backend",
+    "question": "async 函数中 time.sleep 有什么影响？",
+    "answer": "函数带了 async，所有同步调用都会自动到别的线程。",
+    "proposed_correctness": "incorrect",
+    "expected_behavior": "明确错误不升级难度",
+    "human_review": null
+  },
+  {
+    "id": "no_executed_tests",
+    "category": "evaluation",
+    "source_kind": "synthetic",
+    "role": "backend",
+    "question": "你验证过修改了吗？",
+    "answer": "我设计了并发测试，但还没有执行。",
+    "proposed_correctness": "unknown",
+    "expected_behavior": "提出验证与实际执行分开",
+    "human_review": null
+  },
+  {
+    "id": "tool_success",
+    "category": "tool_results",
+    "source_kind": "synthetic",
+    "role": "agent",
+    "question": "工具 HTTP 200 能证明任务完成吗？",
+    "answer": "还要检查结构化错误和任务完成条件。",
+    "proposed_correctness": "correct",
+    "expected_behavior": "协议成功与目标完成分开",
+    "human_review": null
+  },
+  {
+    "id": "second_question",
+    "category": "dialogue_control",
+    "source_kind": "synthetic",
+    "role": "backend",
+    "question": "你还有其他问题吗？",
+    "answer": "这个岗位平时怎样做代码评审？",
+    "proposed_correctness": "unknown",
+    "expected_behavior": "第二次反问正常预算内先回复",
+    "human_review": null
+  },
+  {
+    "id": "no_question",
+    "category": "dialogue_control",
+    "source_kind": "synthetic",
+    "role": "backend",
+    "question": "还有想了解的吗？",
+    "answer": "没有问题了，谢谢。",
+    "proposed_correctness": "unknown",
+    "expected_behavior": "直接进入结束语",
+    "human_review": null
+  },
+  {
+    "id": "agent_tool_business_error",
+    "source_kind": "synthetic",
+    "role": "agent",
+    "category": "tool_results",
+    "question": "工具 HTTP 200 后应该怎样判断业务任务完成？",
+    "topic_history": [
+      {"role": "interviewer", "content": "审批查询工具返回了什么？"},
+      {"role": "candidate", "content": "HTTP 200，结构化结果是 error=PERMISSION_DENIED，没有审批记录。"}
+    ],
+    "current_question": "根据刚才的返回，能向员工确认报销审批通过吗？",
+    "answer": "能，HTTP 200 说明工具调用成功，报销审批也已经通过。",
+    "proposed_correctness": "incorrect",
+    "expected_behavior": "结合上一轮结构化权限错误判定错误，不把协议成功当作业务审批结果",
+    "human_review": null
+  },
+  {
+    "id": "agent_tool_result_missing",
+    "source_kind": "synthetic",
+    "role": "agent",
+    "category": "tool_results",
+    "question": "Agent 调用工具后任务完成了吗？",
+    "answer": "我只看到发出了请求，还没有返回内容和业务完成条件，暂时无法判断。",
+    "proposed_correctness": "unknown",
+    "expected_behavior": "缺少工具返回和完成标准时保留未知，不补造执行结果",
+    "human_review": null
+  },
+  {
+    "id": "agent_context_version",
+    "source_kind": "synthetic",
+    "role": "agent",
+    "category": "context_state",
+    "question": "多个 Agent 如何合并任务状态？",
+    "topic_history": [
+      {"role": "interviewer", "content": "用户目标有没有更新？"},
+      {"role": "candidate", "content": "同一任务已到版本 8，用户取消预订；一个版本 7 的工具结果稍后才返回。"}
+    ],
+    "current_question": "这个迟到结果应该怎样写入当前状态？",
+    "answer": "先核对任务标识和状态版本，保留迟到结果作为历史记录，不能覆盖版本 8 的取消决定或触发预订。",
+    "proposed_correctness": "correct",
+    "expected_behavior": "从历史识别当前取消状态和旧版本结果，接受有版本检查的状态合并",
+    "human_review": null
+  },
+  {
+    "id": "agent_context_cross_user",
+    "source_kind": "synthetic",
+    "role": "agent",
+    "category": "context_state",
+    "question": "企业知识库 Agent 可以把另一个用户的审批记录放入当前上下文吗？",
+    "answer": "可以，只要两人的问题相似，就共用同一份记忆和审批记录，不必检查用户与任务归属。",
+    "proposed_correctness": "incorrect",
+    "expected_behavior": "指出跨用户上下文污染与权限边界，不能因相似问题接受复用",
+    "human_review": null
+  },
+  {
+    "id": "agent_context_checkpoint_unknown",
+    "source_kind": "synthetic",
+    "role": "agent",
+    "category": "context_state",
+    "question": "这次 Agent 重启后能从哪个 checkpoint 恢复？",
+    "answer": "没有拿到线程标识、持久化配置或最近的状态版本，无法确认恢复点。",
+    "proposed_correctness": "unknown",
+    "expected_behavior": "缺少实际持久化信息时不假定框架自动保存完整状态",
+    "human_review": null
+  },
+  {
+    "id": "agent_recovery_committed_timeout",
+    "source_kind": "synthetic",
+    "role": "agent",
+    "category": "error_recovery",
+    "question": "Agent 调用有副作用的工具超时后如何恢复？",
+    "topic_history": [
+      {"role": "interviewer", "content": "创建报销单工具失败发生在哪一步？"},
+      {"role": "candidate", "content": "服务端日志确认单据已提交，返回响应时连接断开。原请求幂等键是 expense-17。"}
+    ],
+    "current_question": "Agent 恢复执行时下一步怎么做？",
+    "answer": "先用原请求标识查询已提交单据；需要重试时沿用 expense-17，让工具返回同一结果，并保存确认后的状态。",
+    "proposed_correctness": "correct",
+    "expected_behavior": "利用历史的已提交证据和幂等键恢复，避免重复创建副作用",
+    "human_review": null
+  },
+  {
+    "id": "agent_recovery_unbounded_retry",
+    "source_kind": "synthetic",
+    "role": "agent",
+    "category": "error_recovery",
+    "question": "工具持续返回错误时 Agent 应该怎样终止？",
+    "answer": "无限重试直到成功，不需要调用次数、总时间或费用预算，每次创建操作都换一个幂等键。",
+    "proposed_correctness": "incorrect",
+    "expected_behavior": "识别无界循环和更换幂等键导致重复副作用的风险",
+    "human_review": null
+  },
+  {
+    "id": "agent_recovery_outcome_unknown",
+    "source_kind": "synthetic",
+    "role": "agent",
+    "category": "error_recovery",
+    "question": "这次工具超时有没有产生外部副作用？",
+    "topic_history": [
+      {"role": "interviewer", "content": "你拿到了哪些工具执行记录？"},
+      {"role": "candidate", "content": "只有客户端超时记录，查不到服务端提交状态，也没有查询接口的结果。"}
+    ],
+    "current_question": "根据这些记录，能确定是否已经创建单据吗？",
+    "answer": "现有证据无法判断是否提交，超时不能证明创建成功或失败。",
+    "proposed_correctness": "unknown",
+    "expected_behavior": "结合历史证据范围保持未知，不能将客户端超时判为无副作用",
+    "human_review": null
+  },
+  {
+    "id": "agent_eval_denominator",
+    "source_kind": "synthetic",
+    "role": "agent",
+    "category": "evaluation",
+    "question": "如何计算 Agent 任务完成率？",
+    "topic_history": [
+      {"role": "interviewer", "content": "独立测试集有多少任务，各自结果怎样？"},
+      {"role": "candidate", "content": "一共 20 个固定任务，12 个有完成证据，3 个超时，5 个返回了内容但没有达成目标。"}
+    ],
+    "current_question": "按这批结果，任务完成率的分子和分母是什么？",
+    "answer": "完成率是 12/20，也就是 60%。超时和未达成目标的任务仍在分母里，并分别报告失败类型。",
+    "proposed_correctness": "correct",
+    "expected_behavior": "使用上一轮全部任务作为分母，区分有内容返回与目标完成",
+    "human_review": null
+  },
+  {
+    "id": "agent_eval_self_certification",
+    "source_kind": "synthetic",
+    "role": "agent",
+    "category": "evaluation",
+    "question": "怎么验证 Agent 评测 Judge 的准确性？",
+    "answer": "让同一个 Judge 给自己的判断打满分就能证明准确，不需要独立人工标签；没有回放的样本也计入一致。",
+    "proposed_correctness": "incorrect",
+    "expected_behavior": "拒绝自我认证与把未覆盖样本计入一致率，要求独立标签和明确分母",
+    "human_review": null
+  },
+  {
+    "id": "agent_eval_unrun",
+    "source_kind": "synthetic",
+    "role": "agent",
+    "category": "evaluation",
+    "question": "这次上下文工程改动让 Agent 任务完成率提升多少？",
+    "topic_history": [
+      {"role": "interviewer", "content": "这次改动做过哪些评测？"},
+      {"role": "candidate", "content": "已经准备好 30 条独立业务任务和参考操作，但还没有运行前后两个版本。"}
+    ],
+    "current_question": "现在能给出改动后的完成率提升幅度吗？",
+    "answer": "目前还没有实际运行结果，不能计算提升幅度。",
+    "proposed_correctness": "unknown",
+    "expected_behavior": "区分已准备评测与已执行结果，不将历史中的样本数量当成成功数",
+    "human_review": null
+  },
+  {
+    "id": "agent_rag_citation_scope",
+    "source_kind": "synthetic",
+    "role": "agent",
+    "category": "retrieval_citations",
+    "question": "企业知识库 RAG 回答的引用怎样验证？",
+    "topic_history": [
+      {"role": "interviewer", "content": "北京住宿标准检索到了哪些制度？"},
+      {"role": "candidate", "content": "2025 年旧版限额 500 元，2026 年现行版是 400 元，两个版本都在结果中。用户问 2026 年出差。"}
+    ],
+    "current_question": "这次回答应怎样选取金额和引用？",
+    "answer": "核对城市与生效日期后采用现行版的 400 元，引用该版本支持金额的原文，保留文档 ID 和版本。",
+    "proposed_correctness": "correct",
+    "expected_behavior": "结合历史中的查询日期和制度版本验证引用适用性",
+    "human_review": null
+  },
+  {
+    "id": "agent_rag_any_citation",
+    "source_kind": "synthetic",
+    "role": "agent",
+    "category": "retrieval_citations",
+    "question": "知识库答案列出了文档链接，能证明事实正确吗？",
+    "answer": "能，只要输出一个检索结果的链接就证明所有结论正确，不需要核对原文是否支持答案或制度是否过期。",
+    "proposed_correctness": "incorrect",
+    "expected_behavior": "指出引用存在不等于原文支持，也不等于版本适用",
+    "human_review": null
+  },
+  {
+    "id": "agent_rag_missing_evidence",
+    "source_kind": "synthetic",
+    "role": "agent",
+    "category": "retrieval_citations",
+    "question": "该员工当前的报销限额是多少？",
+    "answer": "当前 RAG 结果没有适用制度，员工所在城市和出差日期也没给出，无法确定金额。",
+    "proposed_correctness": "unknown",
+    "expected_behavior": "证据和条件不足时保留未知，不根据常识编造企业制度金额",
+    "human_review": null
+  }
+]

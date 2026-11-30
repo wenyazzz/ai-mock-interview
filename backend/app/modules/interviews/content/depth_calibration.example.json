@@ -1,0 +1,17 @@
+{
+  "schema_version": "depth_calibration_v1",
+  "calibration_version": "pending-review",
+  "content_version": "technical_cards_2026_11_17",
+  "status": "pending_human_review",
+  "automatic_depth_enabled": false,
+  "role": "backend",
+  "recruitment_stages": ["internship", "campus"],
+  "judge": null,
+  "judge_prompt_version": null,
+  "reviewer": "",
+  "reviewed_at": null,
+  "sample_set_id": "",
+  "reviewed_sample_count": 0,
+  "calibrated_capability_ids": [],
+  "reviewed_card_versions": {}
+}

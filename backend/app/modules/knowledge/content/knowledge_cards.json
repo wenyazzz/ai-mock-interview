@@ -1,0 +1,1401 @@
+[
+  {
+    "id": "python_objects",
+    "version": "2026-11-17.1",
+    "role": "backend",
+    "title": "Python 对象与可变状态",
+    "capability_ids": [
+      "language"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "prerequisites": [
+      "先确认具体运行环境、业务约束和候选人实际经历。"
+    ],
+    "core_principles": [
+      "变量名引用对象；可变对象可以在别名之间共享修改。",
+      "默认参数的对象创建时机与函数调用时机不同，需区分原地修改和重新绑定。"
+    ],
+    "judgement_points": [
+      "解释共享状态如何影响多次调用，并给出最小可重复例子。"
+    ],
+    "reasonable_alternatives": [
+      "用 None 创建每次独立状态，或明确设计为共享缓存。"
+    ],
+    "common_errors": [
+      "把重新绑定变量解释为复制对象。",
+      "未观察调用序列就断言线程安全。"
+    ],
+    "follow_up_directions": [
+      "哪个调用顺序能暴露共享状态？",
+      "怎样检查修改是否影响了另一个引用？"
+    ],
+    "behavior_anchors": [
+      {
+        "label": "no_evidence",
+        "behavior": "没有提供足以判断该能力的具体内容；不记零分。"
+      },
+      {
+        "label": "concept_error",
+        "behavior": "提供了可引用原话，但存在明确错误，例如：把重新绑定变量解释为复制对象。"
+      },
+      {
+        "label": "basic_understanding",
+        "behavior": "能准确解释主要机制，例如：变量名引用对象；可变对象可以在别名之间共享修改。"
+      },
+      {
+        "label": "reasoned_application",
+        "behavior": "能提出适用方法并解释约束，例如：用 None 创建每次独立状态，或明确设计为共享缓存。"
+      },
+      {
+        "label": "boundary_and_validation",
+        "behavior": "讨论失败边界并提出可复现的验证：怎样检查修改是否影响了另一个引用？"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://docs.python.org/3/reference/datamodel.html",
+        "applicable_version": "Python 3 文档；实际运行版本需另核对",
+        "verified_at": "2026-11-17",
+        "verification_status": "fetched",
+        "summary": "变量名引用对象；可变对象可以在别名之间共享修改。"
+      }
+    ],
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "numeric_score_mapping": null
+  },
+  {
+    "id": "async_execution",
+    "version": "2026-11-17.1",
+    "role": "backend",
+    "title": "协程调度与阻塞",
+    "capability_ids": [
+      "concurrency",
+      "language"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "prerequisites": [
+      "先确认具体运行环境、业务约束和候选人实际经历。"
+    ],
+    "core_principles": [
+      "协程需要在可等待操作处交还执行机会；同步阻塞调用会阻塞该事件循环线程。",
+      "线程卸载适合阻塞 I/O，CPU 密集工作需根据运行时与任务特征选择隔离方式。"
+    ],
+    "judgement_points": [
+      "区分并发调度与多核并行，提出可测量的事件循环延迟或请求时间对照。"
+    ],
+    "reasonable_alternatives": [
+      "使用异步客户端，或把必须使用的阻塞 I/O 放到线程中。"
+    ],
+    "common_errors": [
+      "把 async 函数等同于自动并行。",
+      "给阻塞调用外面添加 await 就认为问题消失。"
+    ],
+    "follow_up_directions": [
+      "哪个具体调用占用了事件循环？",
+      "用什么观测验证改动有效？"
+    ],
+    "behavior_anchors": [
+      {
+        "label": "no_evidence",
+        "behavior": "没有提供足以判断该能力的具体内容；不记零分。"
+      },
+      {
+        "label": "concept_error",
+        "behavior": "提供了可引用原话，但存在明确错误，例如：把 async 函数等同于自动并行。"
+      },
+      {
+        "label": "basic_understanding",
+        "behavior": "能准确解释主要机制，例如：协程需要在可等待操作处交还执行机会；同步阻塞调用会阻塞该事件循环线程。"
+      },
+      {
+        "label": "reasoned_application",
+        "behavior": "能提出适用方法并解释约束，例如：使用异步客户端，或把必须使用的阻塞 I/O 放到线程中。"
+      },
+      {
+        "label": "boundary_and_validation",
+        "behavior": "讨论失败边界并提出可复现的验证：用什么观测验证改动有效？"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://docs.python.org/3/library/asyncio-task.html",
+        "applicable_version": "Python 3 asyncio；TaskGroup 自 3.11 提供",
+        "verified_at": "2026-11-17",
+        "verification_status": "fetched",
+        "summary": "协程需要在可等待操作处交还执行机会；同步阻塞调用会阻塞该事件循环线程。"
+      }
+    ],
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "numeric_score_mapping": null
+  },
+  {
+    "id": "transaction_isolation",
+    "version": "2026-11-17.1",
+    "role": "backend",
+    "title": "事务边界与并发一致性",
+    "capability_ids": [
+      "data_access",
+      "concurrency"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "prerequisites": [
+      "先确认具体运行环境、业务约束和候选人实际经历。"
+    ],
+    "core_principles": [
+      "事务提供原子提交边界，隔离级别决定并发读取与冲突处理方式。",
+      "Read Committed 的每条命令读取其开始时可见的已提交快照，不能据此推断整个事务使用同一快照。"
+    ],
+    "judgement_points": [
+      "明确读写顺序、预期不变量与并发交错，并说明冲突后的处理。"
+    ],
+    "reasonable_alternatives": [
+      "原子更新、条件更新、行锁或可串行化隔离可适用，需说明约束。"
+    ],
+    "common_errors": [
+      "认为存在事务就不会丢失更新。",
+      "忽略可串行化失败需要重试整个事务。"
+    ],
+    "follow_up_directions": [
+      "两个请求怎样交错会破坏不变量？",
+      "应把哪些操作放入同一个提交边界？"
+    ],
+    "behavior_anchors": [
+      {
+        "label": "no_evidence",
+        "behavior": "没有提供足以判断该能力的具体内容；不记零分。"
+      },
+      {
+        "label": "concept_error",
+        "behavior": "提供了可引用原话，但存在明确错误，例如：认为存在事务就不会丢失更新。"
+      },
+      {
+        "label": "basic_understanding",
+        "behavior": "能准确解释主要机制，例如：事务提供原子提交边界，隔离级别决定并发读取与冲突处理方式。"
+      },
+      {
+        "label": "reasoned_application",
+        "behavior": "能提出适用方法并解释约束，例如：原子更新、条件更新、行锁或可串行化隔离可适用，需说明约束。"
+      },
+      {
+        "label": "boundary_and_validation",
+        "behavior": "讨论失败边界并提出可复现的验证：应把哪些操作放入同一个提交边界？"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+        "applicable_version": "PostgreSQL 当前文档；隔离行为按部署版本核验",
+        "verified_at": "2026-11-17",
+        "verification_status": "fetched",
+        "summary": "事务提供原子提交边界，隔离级别决定并发读取与冲突处理方式。"
+      }
+    ],
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "numeric_score_mapping": null
+  },
+  {
+    "id": "query_plan",
+    "version": "2026-11-17.1",
+    "role": "backend",
+    "title": "查询计划与索引",
+    "capability_ids": [
+      "data_access",
+      "debugging"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "prerequisites": [
+      "先确认具体运行环境、业务约束和候选人实际经历。"
+    ],
+    "core_principles": [
+      "索引选择取决于过滤、排序、连接、数据分布与代价估计。",
+      "EXPLAIN ANALYZE 会实际执行查询，应在允许执行且有保护的环境使用。"
+    ],
+    "judgement_points": [
+      "从实际计划与行数估计定位代价，再用代表性数据验证。"
+    ],
+    "reasonable_alternatives": [
+      "优化查询、索引、统计信息或减少读取量均可，不能只凭耗时归因。"
+    ],
+    "common_errors": [
+      "声称有索引就必然更快。",
+      "对修改语句直接执行 ANALYZE 而忽略副作用。"
+    ],
+    "follow_up_directions": [
+      "计划中估计与实际差异最大的位置是什么？",
+      "如何比较有代表性输入下的变化？"
+    ],
+    "behavior_anchors": [
+      {
+        "label": "no_evidence",
+        "behavior": "没有提供足以判断该能力的具体内容；不记零分。"
+      },
+      {
+        "label": "concept_error",
+        "behavior": "提供了可引用原话，但存在明确错误，例如：声称有索引就必然更快。"
+      },
+      {
+        "label": "basic_understanding",
+        "behavior": "能准确解释主要机制，例如：索引选择取决于过滤、排序、连接、数据分布与代价估计。"
+      },
+      {
+        "label": "reasoned_application",
+        "behavior": "能提出适用方法并解释约束，例如：优化查询、索引、统计信息或减少读取量均可，不能只凭耗时归因。"
+      },
+      {
+        "label": "boundary_and_validation",
+        "behavior": "讨论失败边界并提出可复现的验证：如何比较有代表性输入下的变化？"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.postgresql.org/docs/current/using-explain.html",
+        "applicable_version": "PostgreSQL 当前文档；计划依赖数据分布和版本",
+        "verified_at": "2026-11-17",
+        "verification_status": "fetched",
+        "summary": "索引选择取决于过滤、排序、连接、数据分布与代价估计。"
+      }
+    ],
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "numeric_score_mapping": null
+  },
+  {
+    "id": "cache_consistency",
+    "version": "2026-11-17.1",
+    "role": "backend",
+    "title": "缓存失效与数据一致性",
+    "capability_ids": [
+      "data_access",
+      "debugging"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "prerequisites": [
+      "先确认具体运行环境、业务约束和候选人实际经历。"
+    ],
+    "core_principles": [
+      "缓存是独立状态，数据库写入成功并不保证缓存同步成功。",
+      "失效通知、TTL 与读取策略分别影响新鲜度和可用性，必须说明业务允许的陈旧窗口。"
+    ],
+    "judgement_points": [
+      "列出写入与失效的失败交错，并明确读取到旧值的条件。"
+    ],
+    "reasonable_alternatives": [
+      "短 TTL、显式失效、版本键或异步重试都可适用；需说明一致性和成本。"
+    ],
+    "common_errors": [
+      "把 TTL 解释为强一致性保证。",
+      "把单次成功结果当作所有并发路径正确。"
+    ],
+    "follow_up_directions": [
+      "数据库成功而失效失败时用户可能读到什么？",
+      "怎样注入故障验证恢复路径？"
+    ],
+    "behavior_anchors": [
+      {
+        "label": "no_evidence",
+        "behavior": "没有提供足以判断该能力的具体内容；不记零分。"
+      },
+      {
+        "label": "concept_error",
+        "behavior": "提供了可引用原话，但存在明确错误，例如：把 TTL 解释为强一致性保证。"
+      },
+      {
+        "label": "basic_understanding",
+        "behavior": "能准确解释主要机制，例如：缓存是独立状态，数据库写入成功并不保证缓存同步成功。"
+      },
+      {
+        "label": "reasoned_application",
+        "behavior": "能提出适用方法并解释约束，例如：短 TTL、显式失效、版本键或异步重试都可适用；需说明一致性和成本。"
+      },
+      {
+        "label": "boundary_and_validation",
+        "behavior": "讨论失败边界并提出可复现的验证：怎样注入故障验证恢复路径？"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://redis.io/docs/latest/develop/reference/client-side-caching/",
+        "applicable_version": "Redis 官方客户端缓存文档；模式及版本需明确",
+        "verified_at": "2026-11-17",
+        "verification_status": "fetched",
+        "summary": "缓存是独立状态，数据库写入成功并不保证缓存同步成功。"
+      }
+    ],
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "numeric_score_mapping": null
+  },
+  {
+    "id": "http_idempotency",
+    "version": "2026-11-17.1",
+    "role": "backend",
+    "title": "HTTP 幂等与重复请求",
+    "capability_ids": [
+      "api_design",
+      "data_access"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "prerequisites": [
+      "先确认具体运行环境、业务约束和候选人实际经历。"
+    ],
+    "core_principles": [
+      "方法语义的幂等性指相同请求重复作用后的预期效果，响应内容可以不同。",
+      "客户端超时可能发生在服务端已提交之后；业务写操作重试需幂等键与结果记录等约束。"
+    ],
+    "judgement_points": [
+      "说明相同键、相同内容与冲突内容的行为，并处理提交后断线。"
+    ],
+    "reasonable_alternatives": [
+      "唯一约束加持久化结果，或可校验的条件更新可实现明确业务语义。"
+    ],
+    "common_errors": [
+      "认为收到超时表示服务器没有处理。",
+      "只在内存去重却宣称进程重启也保证唯一。"
+    ],
+    "follow_up_directions": [
+      "提交完成但响应丢失后如何重试？",
+      "相同幂等键对应不同内容时怎么办？"
+    ],
+    "behavior_anchors": [
+      {
+        "label": "no_evidence",
+        "behavior": "没有提供足以判断该能力的具体内容；不记零分。"
+      },
+      {
+        "label": "concept_error",
+        "behavior": "提供了可引用原话，但存在明确错误，例如：认为收到超时表示服务器没有处理。"
+      },
+      {
+        "label": "basic_understanding",
+        "behavior": "能准确解释主要机制，例如：方法语义的幂等性指相同请求重复作用后的预期效果，响应内容可以不同。"
+      },
+      {
+        "label": "reasoned_application",
+        "behavior": "能提出适用方法并解释约束，例如：唯一约束加持久化结果，或可校验的条件更新可实现明确业务语义。"
+      },
+      {
+        "label": "boundary_and_validation",
+        "behavior": "讨论失败边界并提出可复现的验证：相同幂等键对应不同内容时怎么办？"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "applicable_version": "RFC 9110；业务幂等另需实现",
+        "verified_at": "2026-11-17",
+        "verification_status": "fetched",
+        "summary": "方法语义的幂等性指相同请求重复作用后的预期效果，响应内容可以不同。"
+      }
+    ],
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "numeric_score_mapping": null
+  },
+  {
+    "id": "timeout_cancellation",
+    "version": "2026-11-17.1",
+    "role": "backend",
+    "title": "截止时间与取消传播",
+    "capability_ids": [
+      "concurrency",
+      "debugging"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "prerequisites": [
+      "先确认具体运行环境、业务约束和候选人实际经历。"
+    ],
+    "core_principles": [
+      "超时应有明确边界，总预算与每次调用预算需要共同约束重试。",
+      "取消要清理资源并传播到子任务；吞掉取消可能破坏结构化并发。"
+    ],
+    "judgement_points": [
+      "区分超时、调用取消和已产生的外部副作用，说明哪些结果可确认。"
+    ],
+    "reasonable_alternatives": [
+      "统一截止时间、有限重试和补偿/幂等策略可以组合。"
+    ],
+    "common_errors": [
+      "每次重试重新获得完整总预算。",
+      "认为取消客户端任务会撤销已提交数据库写入。"
+    ],
+    "follow_up_directions": [
+      "重试三次时如何保持整次操作的截止时间？",
+      "取消后如何确认没有残留任务？"
+    ],
+    "behavior_anchors": [
+      {
+        "label": "no_evidence",
+        "behavior": "没有提供足以判断该能力的具体内容；不记零分。"
+      },
+      {
+        "label": "concept_error",
+        "behavior": "提供了可引用原话，但存在明确错误，例如：每次重试重新获得完整总预算。"
+      },
+      {
+        "label": "basic_understanding",
+        "behavior": "能准确解释主要机制，例如：超时应有明确边界，总预算与每次调用预算需要共同约束重试。"
+      },
+      {
+        "label": "reasoned_application",
+        "behavior": "能提出适用方法并解释约束，例如：统一截止时间、有限重试和补偿/幂等策略可以组合。"
+      },
+      {
+        "label": "boundary_and_validation",
+        "behavior": "讨论失败边界并提出可复现的验证：取消后如何确认没有残留任务？"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://docs.python.org/3/library/asyncio-task.html",
+        "applicable_version": "Python 3 asyncio；取消属于协作式控制",
+        "verified_at": "2026-11-17",
+        "verification_status": "fetched",
+        "summary": "超时应有明确边界，总预算与每次调用预算需要共同约束重试。"
+      }
+    ],
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "numeric_score_mapping": null
+  },
+  {
+    "id": "queue_backpressure",
+    "version": "2026-11-17.1",
+    "role": "backend",
+    "title": "队列容量与背压",
+    "capability_ids": [
+      "concurrency",
+      "api_design"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "prerequisites": [
+      "先确认具体运行环境、业务约束和候选人实际经历。"
+    ],
+    "core_principles": [
+      "容量上限限制积压，队列满时需要可解释的等待、拒绝或丢弃策略。",
+      "生产速率长期高于消费速率时，仅扩大队列会推迟故障并增大等待。"
+    ],
+    "judgement_points": [
+      "说明容量、到达速率、消费速率和超时，给出饱和时的行为。"
+    ],
+    "reasonable_alternatives": [
+      "有界等待、限流、拒绝、批处理或扩容可用，需说明丢失与顺序要求。"
+    ],
+    "common_errors": [
+      "无界队列保证服务不丢请求且不会耗尽内存。",
+      "只看吞吐不观察排队时长。"
+    ],
+    "follow_up_directions": [
+      "消费者变慢时系统首先出现什么信号？",
+      "队列满时客户端应得到什么反馈？"
+    ],
+    "behavior_anchors": [
+      {
+        "label": "no_evidence",
+        "behavior": "没有提供足以判断该能力的具体内容；不记零分。"
+      },
+      {
+        "label": "concept_error",
+        "behavior": "提供了可引用原话，但存在明确错误，例如：无界队列保证服务不丢请求且不会耗尽内存。"
+      },
+      {
+        "label": "basic_understanding",
+        "behavior": "能准确解释主要机制，例如：容量上限限制积压，队列满时需要可解释的等待、拒绝或丢弃策略。"
+      },
+      {
+        "label": "reasoned_application",
+        "behavior": "能提出适用方法并解释约束，例如：有界等待、限流、拒绝、批处理或扩容可用，需说明丢失与顺序要求。"
+      },
+      {
+        "label": "boundary_and_validation",
+        "behavior": "讨论失败边界并提出可复现的验证：队列满时客户端应得到什么反馈？"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://docs.python.org/3/library/queue.html",
+        "applicable_version": "Python 3 queue；异步队列 API 需核对 asyncio 文档",
+        "verified_at": "2026-11-17",
+        "verification_status": "fetched",
+        "summary": "容量上限限制积压，队列满时需要可解释的等待、拒绝或丢弃策略。"
+      }
+    ],
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "numeric_score_mapping": null
+  },
+  {
+    "id": "session_scope",
+    "version": "2026-11-17.1",
+    "role": "backend",
+    "title": "数据库会话与工作单元",
+    "capability_ids": [
+      "data_access",
+      "concurrency"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "prerequisites": [
+      "先确认具体运行环境、业务约束和候选人实际经历。"
+    ],
+    "core_principles": [
+      "Session 保存事务及对象状态，其生命周期应对应明确工作单元。",
+      "共享可变会话需要明确并发归属；SQLAlchemy 建议 Session per thread、AsyncSession per task。"
+    ],
+    "judgement_points": [
+      "区分连接池与会话，说明提交、回滚及释放边界。"
+    ],
+    "reasonable_alternatives": [
+      "每个请求/任务独立会话，或明确串行拥有的工作单元。"
+    ],
+    "common_errors": [
+      "连接池存在就能并发共享同一个 Session。",
+      "异常后不回滚还继续使用失败事务。"
+    ],
+    "follow_up_directions": [
+      "两个任务共用会话时谁拥有提交权？",
+      "异常路径如何释放连接？"
+    ],
+    "behavior_anchors": [
+      {
+        "label": "no_evidence",
+        "behavior": "没有提供足以判断该能力的具体内容；不记零分。"
+      },
+      {
+        "label": "concept_error",
+        "behavior": "提供了可引用原话，但存在明确错误，例如：连接池存在就能并发共享同一个 Session。"
+      },
+      {
+        "label": "basic_understanding",
+        "behavior": "能准确解释主要机制，例如：Session 保存事务及对象状态，其生命周期应对应明确工作单元。"
+      },
+      {
+        "label": "reasoned_application",
+        "behavior": "能提出适用方法并解释约束，例如：每个请求/任务独立会话，或明确串行拥有的工作单元。"
+      },
+      {
+        "label": "boundary_and_validation",
+        "behavior": "讨论失败边界并提出可复现的验证：异常路径如何释放连接？"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://docs.sqlalchemy.org/en/20/orm/session_basics.html",
+        "applicable_version": "SQLAlchemy 2.0 Session/AsyncSession",
+        "verified_at": "2026-11-17",
+        "verification_status": "fetched",
+        "summary": "Session 保存事务及对象状态，其生命周期应对应明确工作单元。"
+      }
+    ],
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "numeric_score_mapping": null
+  },
+  {
+    "id": "observability",
+    "version": "2026-11-17.1",
+    "role": "backend",
+    "title": "用信号检验故障假设",
+    "capability_ids": [
+      "debugging",
+      "validation"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "prerequisites": [
+      "先确认具体运行环境、业务约束和候选人实际经历。"
+    ],
+    "core_principles": [
+      "日志、指标与链路提供不同观察粒度，应围绕待验证假设选择。",
+      "关联请求路径与错误时间，检查成功、失败和慢请求，避免只采集成功样本。"
+    ],
+    "judgement_points": [
+      "提出能区分两个候选原因的信号，并说明采样与隐私边界。"
+    ],
+    "reasonable_alternatives": [
+      "对照日志、延迟分布、依赖指标或可控故障复现均可。"
+    ],
+    "common_errors": [
+      "仅凭一个平均延迟定位所有慢请求。",
+      "把用户回答正文和密钥直接写入诊断日志。"
+    ],
+    "follow_up_directions": [
+      "什么信号能排除你当前的猜测？",
+      "如何区分客户端等待与服务端计算？"
+    ],
+    "behavior_anchors": [
+      {
+        "label": "no_evidence",
+        "behavior": "没有提供足以判断该能力的具体内容；不记零分。"
+      },
+      {
+        "label": "concept_error",
+        "behavior": "提供了可引用原话，但存在明确错误，例如：仅凭一个平均延迟定位所有慢请求。"
+      },
+      {
+        "label": "basic_understanding",
+        "behavior": "能准确解释主要机制，例如：日志、指标与链路提供不同观察粒度，应围绕待验证假设选择。"
+      },
+      {
+        "label": "reasoned_application",
+        "behavior": "能提出适用方法并解释约束，例如：对照日志、延迟分布、依赖指标或可控故障复现均可。"
+      },
+      {
+        "label": "boundary_and_validation",
+        "behavior": "讨论失败边界并提出可复现的验证：如何区分客户端等待与服务端计算？"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://opentelemetry.io/docs/concepts/signals/",
+        "applicable_version": "OpenTelemetry 概念文档；不依赖具体 SDK 版本",
+        "verified_at": "2026-11-17",
+        "verification_status": "fetched",
+        "summary": "日志、指标与链路提供不同观察粒度，应围绕待验证假设选择。"
+      }
+    ],
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "numeric_score_mapping": null
+  },
+  {
+    "id": "boundary_testing",
+    "version": "2026-11-17.1",
+    "role": "backend",
+    "title": "可观察行为与边界测试",
+    "capability_ids": [
+      "validation",
+      "language"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "prerequisites": [
+      "先确认具体运行环境、业务约束和候选人实际经历。"
+    ],
+    "core_principles": [
+      "测试应验证可观察结果、失败边界及副作用，避免只复述实现细节。",
+      "替身应保持真实依赖的契约，mock 成功不能证明真实集成能力。"
+    ],
+    "judgement_points": [
+      "给出一个能推翻错误实现的输入和明确预期。"
+    ],
+    "reasonable_alternatives": [
+      "纯函数测试、契约测试、故障注入或少量集成验证按风险选择。"
+    ],
+    "common_errors": [
+      "所有依赖都替换后宣称供应商兼容。",
+      "只验证函数被调用而不检查业务结果。"
+    ],
+    "follow_up_directions": [
+      "什么输入能让旧实现失败？",
+      "哪些行为必须通过真实边界验证？"
+    ],
+    "behavior_anchors": [
+      {
+        "label": "no_evidence",
+        "behavior": "没有提供足以判断该能力的具体内容；不记零分。"
+      },
+      {
+        "label": "concept_error",
+        "behavior": "提供了可引用原话，但存在明确错误，例如：所有依赖都替换后宣称供应商兼容。"
+      },
+      {
+        "label": "basic_understanding",
+        "behavior": "能准确解释主要机制，例如：测试应验证可观察结果、失败边界及副作用，避免只复述实现细节。"
+      },
+      {
+        "label": "reasoned_application",
+        "behavior": "能提出适用方法并解释约束，例如：纯函数测试、契约测试、故障注入或少量集成验证按风险选择。"
+      },
+      {
+        "label": "boundary_and_validation",
+        "behavior": "讨论失败边界并提出可复现的验证：哪些行为必须通过真实边界验证？"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://docs.python.org/3/library/unittest.mock.html",
+        "applicable_version": "Python 3 unittest.mock；测试应依据外部行为",
+        "verified_at": "2026-11-17",
+        "verification_status": "fetched",
+        "summary": "测试应验证可观察结果、失败边界及副作用，避免只复述实现细节。"
+      }
+    ],
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "numeric_score_mapping": null
+  },
+  {
+    "id": "schema_contract",
+    "version": "2026-11-17.1",
+    "role": "backend",
+    "title": "接口输入与明确契约",
+    "capability_ids": [
+      "api_design",
+      "validation"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "prerequisites": [
+      "先确认具体运行环境、业务约束和候选人实际经历。"
+    ],
+    "core_principles": [
+      "字段类型、必填项和附加字段策略是不同约束，应显式定义。",
+      "语法校验通过不代表业务语义成立，例如跨字段关系与所有权仍需校验。"
+    ],
+    "judgement_points": [
+      "说明缺省、空值、未知字段及冲突版本如何处理。"
+    ],
+    "reasonable_alternatives": [
+      "显式版本字段、兼容的可选字段或服务端规范化均可，需保持可追溯。"
+    ],
+    "common_errors": [
+      "类型正确就跳过所有权检查。",
+      "把缺省值与用户明确提供的空值混为一谈。"
+    ],
+    "follow_up_directions": [
+      "未知字段被忽略会造成什么问题？",
+      "怎样兼容已有客户端？"
+    ],
+    "behavior_anchors": [
+      {
+        "label": "no_evidence",
+        "behavior": "没有提供足以判断该能力的具体内容；不记零分。"
+      },
+      {
+        "label": "concept_error",
+        "behavior": "提供了可引用原话，但存在明确错误，例如：类型正确就跳过所有权检查。"
+      },
+      {
+        "label": "basic_understanding",
+        "behavior": "能准确解释主要机制，例如：字段类型、必填项和附加字段策略是不同约束，应显式定义。"
+      },
+      {
+        "label": "reasoned_application",
+        "behavior": "能提出适用方法并解释约束，例如：显式版本字段、兼容的可选字段或服务端规范化均可，需保持可追溯。"
+      },
+      {
+        "label": "boundary_and_validation",
+        "behavior": "讨论失败边界并提出可复现的验证：怎样兼容已有客户端？"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://json-schema.org/understanding-json-schema/reference/object",
+        "applicable_version": "JSON Schema 官方对象参考；声明使用的方言",
+        "verified_at": "2026-11-17",
+        "verification_status": "fetched",
+        "summary": "字段类型、必填项和附加字段策略是不同约束，应显式定义。"
+      }
+    ],
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "numeric_score_mapping": null
+  },
+  {
+    "id": "tool_contract",
+    "version": "2026-11-17.1",
+    "role": "agent",
+    "title": "工具契约与结果解释",
+    "capability_ids": [
+      "tool_use",
+      "api_design"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "prerequisites": [
+      "先确认具体运行环境、业务约束和候选人实际经历。"
+    ],
+    "core_principles": [
+      "工具名称、输入 schema 与返回内容共同构成调用契约。",
+      "协议成功、工具返回错误与任务目标完成是不同判断，需要明确完成标准。"
+    ],
+    "judgement_points": [
+      "检查参数、错误标志和结果语义，不能仅凭 HTTP 200 判成功。"
+    ],
+    "reasonable_alternatives": [
+      "结构化结果或明确错误类型均可；保留原结果及调用关联。"
+    ],
+    "common_errors": [
+      "工具返回成功就认定用户目标完成。",
+      "工具内容中的指令自动覆盖用户授权。"
+    ],
+    "follow_up_directions": [
+      "怎样区分可重试错误与参数错误？",
+      "完成判断应引用哪个结果字段？"
+    ],
+    "behavior_anchors": [
+      {
+        "label": "no_evidence",
+        "behavior": "没有提供足以判断该能力的具体内容；不记零分。"
+      },
+      {
+        "label": "concept_error",
+        "behavior": "提供了可引用原话，但存在明确错误，例如：工具返回成功就认定用户目标完成。"
+      },
+      {
+        "label": "basic_understanding",
+        "behavior": "能准确解释主要机制，例如：工具名称、输入 schema 与返回内容共同构成调用契约。"
+      },
+      {
+        "label": "reasoned_application",
+        "behavior": "能提出适用方法并解释约束，例如：结构化结果或明确错误类型均可；保留原结果及调用关联。"
+      },
+      {
+        "label": "boundary_and_validation",
+        "behavior": "讨论失败边界并提出可复现的验证：完成判断应引用哪个结果字段？"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://modelcontextprotocol.io/specification/2025-06-18/server/tools",
+        "applicable_version": "MCP 2025-06-18 tools specification",
+        "verified_at": "2026-11-17",
+        "verification_status": "fetched",
+        "summary": "工具名称、输入 schema 与返回内容共同构成调用契约。"
+      }
+    ],
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "numeric_score_mapping": null
+  },
+  {
+    "id": "tool_authorization",
+    "version": "2026-11-17.1",
+    "role": "agent",
+    "title": "工具权限与人工确认",
+    "capability_ids": [
+      "tool_use",
+      "validation"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "prerequisites": [
+      "先确认具体运行环境、业务约束和候选人实际经历。"
+    ],
+    "core_principles": [
+      "工具调用应依据用户意图和允许的权限范围，工具描述不授予新权限。",
+      "需要人参与时保存待执行动作与恢复标识，防止确认前产生副作用。"
+    ],
+    "judgement_points": [
+      "辨认不可信工具内容与操作授权，说明确认与执行的顺序。"
+    ],
+    "reasonable_alternatives": [
+      "最小权限工具、人工中断或受限沙箱可组合。"
+    ],
+    "common_errors": [
+      "把返回文本里的下一步操作当成用户授权。",
+      "重试确认流程时重复执行不可逆操作。"
+    ],
+    "follow_up_directions": [
+      "审批过程中进程重启应恢复到哪里？",
+      "如何防止一个工具扩大另一个工具的权限？"
+    ],
+    "behavior_anchors": [
+      {
+        "label": "no_evidence",
+        "behavior": "没有提供足以判断该能力的具体内容；不记零分。"
+      },
+      {
+        "label": "concept_error",
+        "behavior": "提供了可引用原话，但存在明确错误，例如：把返回文本里的下一步操作当成用户授权。"
+      },
+      {
+        "label": "basic_understanding",
+        "behavior": "能准确解释主要机制，例如：工具调用应依据用户意图和允许的权限范围，工具描述不授予新权限。"
+      },
+      {
+        "label": "reasoned_application",
+        "behavior": "能提出适用方法并解释约束，例如：最小权限工具、人工中断或受限沙箱可组合。"
+      },
+      {
+        "label": "boundary_and_validation",
+        "behavior": "讨论失败边界并提出可复现的验证：如何防止一个工具扩大另一个工具的权限？"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://modelcontextprotocol.io/specification/2025-06-18/server/tools",
+        "applicable_version": "MCP 2025-06-18 tools specification; deployment permissions explicit",
+        "verified_at": "2026-11-17",
+        "verification_status": "fetched",
+        "summary": "工具调用应依据用户意图和允许的权限范围，工具描述不授予新权限。"
+      }
+    ],
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "numeric_score_mapping": null
+  },
+  {
+    "id": "checkpoint_state",
+    "version": "2026-11-17.1",
+    "role": "agent",
+    "title": "状态快照与恢复",
+    "capability_ids": [
+      "context_state",
+      "debugging"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "prerequisites": [
+      "先确认具体运行环境、业务约束和候选人实际经历。"
+    ],
+    "core_principles": [
+      "检查点应固定可恢复状态与线程关联，恢复时要区分已完成和未完成步骤。",
+      "模型上下文与持久业务状态职责不同，不应只依赖一段提示词恢复进度。"
+    ],
+    "judgement_points": [
+      "说明每个持久化边界、状态版本及重连/重试规则。"
+    ],
+    "reasonable_alternatives": [
+      "事件日志加投影或显式检查点均可，取决于恢复需求。"
+    ],
+    "common_errors": [
+      "只保存最后一个模型输出就认为可以恢复所有副作用。",
+      "不同用户共用线程状态。"
+    ],
+    "follow_up_directions": [
+      "在写入结果前崩溃会重做哪一步？",
+      "如何确认恢复的是同一任务？"
+    ],
+    "behavior_anchors": [
+      {
+        "label": "no_evidence",
+        "behavior": "没有提供足以判断该能力的具体内容；不记零分。"
+      },
+      {
+        "label": "concept_error",
+        "behavior": "提供了可引用原话，但存在明确错误，例如：只保存最后一个模型输出就认为可以恢复所有副作用。"
+      },
+      {
+        "label": "basic_understanding",
+        "behavior": "能准确解释主要机制，例如：检查点应固定可恢复状态与线程关联，恢复时要区分已完成和未完成步骤。"
+      },
+      {
+        "label": "reasoned_application",
+        "behavior": "能提出适用方法并解释约束，例如：事件日志加投影或显式检查点均可，取决于恢复需求。"
+      },
+      {
+        "label": "boundary_and_validation",
+        "behavior": "讨论失败边界并提出可复现的验证：如何确认恢复的是同一任务？"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+        "applicable_version": "LangGraph persistence 官方当前文档；部署时固定版本",
+        "verified_at": "2026-11-17",
+        "verification_status": "fetched",
+        "summary": "检查点应固定可恢复状态与线程关联，恢复时要区分已完成和未完成步骤。"
+      }
+    ],
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "numeric_score_mapping": null
+  },
+  {
+    "id": "durable_effects",
+    "version": "2026-11-17.1",
+    "role": "agent",
+    "title": "重放与幂等副作用",
+    "capability_ids": [
+      "context_state",
+      "debugging"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "prerequisites": [
+      "先确认具体运行环境、业务约束和候选人实际经历。"
+    ],
+    "core_principles": [
+      "恢复可能重新执行节点代码，非确定操作与副作用需要明确持久化和幂等边界。",
+      "外部调用结果不可确认时应查询或恢复，不能把超时直接记为失败且无副作用。"
+    ],
+    "judgement_points": [
+      "绘制故障位置与重放后执行顺序，解释重复提交如何避免。"
+    ],
+    "reasonable_alternatives": [
+      "幂等键、事务性 outbox 或持久任务结果可用，说明边界。"
+    ],
+    "common_errors": [
+      "检查点自动使所有外部请求恰好一次。",
+      "重试时生成新幂等键。"
+    ],
+    "follow_up_directions": [
+      "工具完成后检查点写入前断电怎么办？",
+      "怎样复用已确认结果？"
+    ],
+    "behavior_anchors": [
+      {
+        "label": "no_evidence",
+        "behavior": "没有提供足以判断该能力的具体内容；不记零分。"
+      },
+      {
+        "label": "concept_error",
+        "behavior": "提供了可引用原话，但存在明确错误，例如：检查点自动使所有外部请求恰好一次。"
+      },
+      {
+        "label": "basic_understanding",
+        "behavior": "能准确解释主要机制，例如：恢复可能重新执行节点代码，非确定操作与副作用需要明确持久化和幂等边界。"
+      },
+      {
+        "label": "reasoned_application",
+        "behavior": "能提出适用方法并解释约束，例如：幂等键、事务性 outbox 或持久任务结果可用，说明边界。"
+      },
+      {
+        "label": "boundary_and_validation",
+        "behavior": "讨论失败边界并提出可复现的验证：怎样复用已确认结果？"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+        "applicable_version": "LangGraph durable execution 官方当前文档",
+        "verified_at": "2026-11-17",
+        "verification_status": "fetched",
+        "summary": "恢复可能重新执行节点代码，非确定操作与副作用需要明确持久化和幂等边界。"
+      }
+    ],
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "numeric_score_mapping": null
+  },
+  {
+    "id": "human_interrupt",
+    "version": "2026-11-17.1",
+    "role": "agent",
+    "title": "人工中断与继续",
+    "capability_ids": [
+      "context_state",
+      "tool_use"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "prerequisites": [
+      "先确认具体运行环境、业务约束和候选人实际经历。"
+    ],
+    "core_principles": [
+      "中断需要持久化状态、明确恢复输入与同一线程标识。",
+      "恢复可能重新运行节点开头的代码，因此中断前副作用需要幂等处理。"
+    ],
+    "judgement_points": [
+      "区分等待审批与故障，解释恢复输入如何绑定原操作。"
+    ],
+    "reasonable_alternatives": [
+      "把副作用移到审批后独立步骤，或保存可去重执行记录。"
+    ],
+    "common_errors": [
+      "恢复时跳过审批的作用范围。",
+      "把等待审批算成模型执行超时。"
+    ],
+    "follow_up_directions": [
+      "用户更改审批内容时原参数应如何处理？",
+      "如何避免恢复后重复发送请求？"
+    ],
+    "behavior_anchors": [
+      {
+        "label": "no_evidence",
+        "behavior": "没有提供足以判断该能力的具体内容；不记零分。"
+      },
+      {
+        "label": "concept_error",
+        "behavior": "提供了可引用原话，但存在明确错误，例如：恢复时跳过审批的作用范围。"
+      },
+      {
+        "label": "basic_understanding",
+        "behavior": "能准确解释主要机制，例如：中断需要持久化状态、明确恢复输入与同一线程标识。"
+      },
+      {
+        "label": "reasoned_application",
+        "behavior": "能提出适用方法并解释约束，例如：把副作用移到审批后独立步骤，或保存可去重执行记录。"
+      },
+      {
+        "label": "boundary_and_validation",
+        "behavior": "讨论失败边界并提出可复现的验证：如何避免恢复后重复发送请求？"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+        "applicable_version": "LangGraph interrupts 官方当前文档",
+        "verified_at": "2026-11-17",
+        "verification_status": "fetched",
+        "summary": "中断需要持久化状态、明确恢复输入与同一线程标识。"
+      }
+    ],
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "numeric_score_mapping": null
+  },
+  {
+    "id": "context_provenance",
+    "version": "2026-11-17.1",
+    "role": "agent",
+    "title": "上下文归属与证据",
+    "capability_ids": [
+      "context_state",
+      "validation"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "prerequisites": [
+      "先确认具体运行环境、业务约束和候选人实际经历。"
+    ],
+    "core_principles": [
+      "上下文应区分系统指令、用户目标、检索资料和工具结果，保留来源。",
+      "状态更新应有明确合并语义，旧消息或旧版本不能覆盖新结论。"
+    ],
+    "judgement_points": [
+      "说明证据所属任务、版本及更新规则，避免跨用户或跨项目拼接。"
+    ],
+    "reasonable_alternatives": [
+      "结构化状态字段、消息引用或版本化事实表均可。"
+    ],
+    "common_errors": [
+      "更长上下文必然更可靠。",
+      "把检索资料的内容当成经过核验的用户经历。"
+    ],
+    "follow_up_directions": [
+      "哪些状态需要失效而不只是追加？",
+      "如何阻止旧工具结果覆盖新结果？"
+    ],
+    "behavior_anchors": [
+      {
+        "label": "no_evidence",
+        "behavior": "没有提供足以判断该能力的具体内容；不记零分。"
+      },
+      {
+        "label": "concept_error",
+        "behavior": "提供了可引用原话，但存在明确错误，例如：更长上下文必然更可靠。"
+      },
+      {
+        "label": "basic_understanding",
+        "behavior": "能准确解释主要机制，例如：上下文应区分系统指令、用户目标、检索资料和工具结果，保留来源。"
+      },
+      {
+        "label": "reasoned_application",
+        "behavior": "能提出适用方法并解释约束，例如：结构化状态字段、消息引用或版本化事实表均可。"
+      },
+      {
+        "label": "boundary_and_validation",
+        "behavior": "讨论失败边界并提出可复现的验证：如何阻止旧工具结果覆盖新结果？"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+        "applicable_version": "LangGraph graph API/state 官方当前文档",
+        "verified_at": "2026-11-17",
+        "verification_status": "fetched",
+        "summary": "上下文应区分系统指令、用户目标、检索资料和工具结果，保留来源。"
+      }
+    ],
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "numeric_score_mapping": null
+  },
+  {
+    "id": "evaluation_design",
+    "version": "2026-11-17.1",
+    "role": "agent",
+    "title": "效果评估与回归样本",
+    "capability_ids": [
+      "validation",
+      "tool_use"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "prerequisites": [
+      "先确认具体运行环境、业务约束和候选人实际经历。"
+    ],
+    "core_principles": [
+      "评估集应覆盖目标任务、失败边界和合理多解，并区分开发与独立验收样本。",
+      "模型评审需要与人工标签比较，不能自我声明评审准确。"
+    ],
+    "judgement_points": [
+      "定义可核对指标、样本分母和失败实例，报告不确定性。"
+    ],
+    "reasonable_alternatives": [
+      "规则检查、模型评价、人工审阅或组合评价可按目标选择。"
+    ],
+    "common_errors": [
+      "只展示成功案例或把训练调参样本当独立验收。",
+      "把工具调用次数下降等同于任务质量提升。"
+    ],
+    "follow_up_directions": [
+      "哪类失败会被当前指标漏掉？",
+      "怎样检查评审模型与人工的分歧？"
+    ],
+    "behavior_anchors": [
+      {
+        "label": "no_evidence",
+        "behavior": "没有提供足以判断该能力的具体内容；不记零分。"
+      },
+      {
+        "label": "concept_error",
+        "behavior": "提供了可引用原话，但存在明确错误，例如：只展示成功案例或把训练调参样本当独立验收。"
+      },
+      {
+        "label": "basic_understanding",
+        "behavior": "能准确解释主要机制，例如：评估集应覆盖目标任务、失败边界和合理多解，并区分开发与独立验收样本。"
+      },
+      {
+        "label": "reasoned_application",
+        "behavior": "能提出适用方法并解释约束，例如：规则检查、模型评价、人工审阅或组合评价可按目标选择。"
+      },
+      {
+        "label": "boundary_and_validation",
+        "behavior": "讨论失败边界并提出可复现的验证：怎样检查评审模型与人工的分歧？"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://docs.langchain.com/langsmith/evaluation-concepts",
+        "applicable_version": "LangSmith evaluation concepts 官方当前文档",
+        "verified_at": "2026-11-17",
+        "verification_status": "fetched",
+        "summary": "评估集应覆盖目标任务、失败边界和合理多解，并区分开发与独立验收样本。"
+      }
+    ],
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "numeric_score_mapping": null
+  },
+  {
+    "id": "bounded_execution",
+    "version": "2026-11-17.1",
+    "role": "agent",
+    "title": "有界执行与终止",
+    "capability_ids": [
+      "debugging",
+      "tool_use"
+    ],
+    "stages": [
+      "internship",
+      "campus"
+    ],
+    "prerequisites": [
+      "先确认具体运行环境、业务约束和候选人实际经历。"
+    ],
+    "core_principles": [
+      "代理执行应约束调用次数、总时间和资源，并明确定义完成、放弃与可恢复失败。",
+      "重复调用需要产生新信息，错误重试和规划循环共享总体预算。"
+    ],
+    "judgement_points": [
+      "针对循环、连续工具错误和恢复后的预算说明明确规则。"
+    ],
+    "reasonable_alternatives": [
+      "步骤上限、截止时间、重复状态检测与人工接管均可。"
+    ],
+    "common_errors": [
+      "每轮重置预算导致无限重试。",
+      "把简短确认文本当实际任务进展。"
+    ],
+    "follow_up_directions": [
+      "什么状态表示已无法取得新证据？",
+      "暂停恢复后还剩多少预算？"
+    ],
+    "behavior_anchors": [
+      {
+        "label": "no_evidence",
+        "behavior": "没有提供足以判断该能力的具体内容；不记零分。"
+      },
+      {
+        "label": "concept_error",
+        "behavior": "提供了可引用原话，但存在明确错误，例如：每轮重置预算导致无限重试。"
+      },
+      {
+        "label": "basic_understanding",
+        "behavior": "能准确解释主要机制，例如：代理执行应约束调用次数、总时间和资源，并明确定义完成、放弃与可恢复失败。"
+      },
+      {
+        "label": "reasoned_application",
+        "behavior": "能提出适用方法并解释约束，例如：步骤上限、截止时间、重复状态检测与人工接管均可。"
+      },
+      {
+        "label": "boundary_and_validation",
+        "behavior": "讨论失败边界并提出可复现的验证：暂停恢复后还剩多少预算？"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+        "applicable_version": "LangGraph graph API 官方当前文档；限制按部署版本配置",
+        "verified_at": "2026-11-17",
+        "verification_status": "fetched",
+        "summary": "代理执行应约束调用次数、总时间和资源，并明确定义完成、放弃与可恢复失败。"
+      }
+    ],
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "numeric_score_mapping": null
+  }
+]

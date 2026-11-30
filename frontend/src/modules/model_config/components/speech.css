@@ -1,0 +1,37 @@
+.speech-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.speech-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.speech-test {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.speech-test .alert {
+  margin-top: 12px;
+}
+
+.speech-test-result {
+  padding: 12px;
+  margin-top: 12px;
+  background: var(--muted);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .speech-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}

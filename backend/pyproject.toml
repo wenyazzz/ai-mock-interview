@@ -1,0 +1,46 @@
+[project]
+name = "mock-interview-api"
+version = "0.1.0"
+description = "Self-hosted AI mock interview API"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.135,<1", "uvicorn[standard]>=0.41,<1", "pydantic-settings>=2.13,<3",
+  "sqlalchemy[asyncio]>=2.0.48,<3", "asyncpg>=0.31,<1",
+  "alembic>=1.18,<2", "cryptography>=46,<48", "argon2-cffi>=25,<26",
+  "PyJWT>=2.12,<3", "httpx>=0.28,<1", "python-multipart>=0.0.22,<1",
+  "PyMuPDF>=1.27,<2", "python-docx>=1.2,<2", "celery[redis]>=5.6,<6",
+  "jinja2>=3.1,<4", "edge-tts>=7.2,<8", "websockets>=15,<18",
+]
+[dependency-groups]
+dev = ["pytest>=9,<10", "pytest-asyncio>=1.3,<2", "pytest-cov>=7,<8", "ruff>=0.15,<1", "mypy>=1.19,<2", "types-PyYAML>=6"]
+[project.scripts]
+app = "app.__main__:main"
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+[tool.hatch.build]
+exclude = [
+  "/app/modules/knowledge/content/README.md", "/app/modules/knowledge/content/library_packs/",
+  "AGENTS.md", "AGENTS.override.md", "CLAUDE.md", "CLAUDE.local.md", ".agents/", ".claude/", ".codex/",
+]
+[tool.hatch.build.targets.sdist]
+only-include = [
+  "app", "alembic", "alembic.ini", "evals", "scripts", "tests", "openapi.json", "ws-schema.json",
+  ".dockerignore", "Dockerfile", "uv.lock",
+]
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501", "B008"]
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+check_untyped_defs = true
