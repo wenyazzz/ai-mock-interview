@@ -2,7 +2,7 @@
 
 一个面向实习与校招准备的自部署面试练习工具。根据目标岗位、招聘 JD、可选简历和学习资料开展文字或语音面试，通过追问、逐题复盘和专项练习帮助你发现回答中的不足。
 
-[使用指南](docs/使用指南.md) · [贡献指南](CONTRIBUTING.md) · [MIT 许可证](LICENSE)
+[使用指南](docs/使用指南.md) · [贡献指南](CONTRIBUTING.md) · [MIT 许可证](LICENSE) · [支持 LINUX DO 社区](https://linux.do/)
 
 ### 60 秒看一次完整练习
 
