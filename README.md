@@ -2,7 +2,7 @@
 
 一个面向实习与校招准备的自部署面试练习工具。根据目标岗位、招聘 JD、可选简历和学习资料开展文字或语音面试，通过追问、逐题复盘和专项练习帮助你发现回答中的不足。
 
-[使用指南](docs/使用指南.md) · [贡献指南](CONTRIBUTING.md) · [MIT 许可证](LICENSE) · [支持 LINUX DO 社区](https://linux.do/)
+[使用指南](docs/使用指南.md) · [贡献指南](CONTRIBUTING.md) · [MIT 许可证](LICENSE)
 
 ### 60 秒看一次完整练习
 
@@ -112,6 +112,10 @@ docker-compose.yml  自部署服务编排
 ```
 
 接口定义随源码提供：[REST API](backend/openapi.json) 和 [WebSocket 消息](backend/ws-schema.json)。
+
+## 社区支持
+
+- [LINUX DO](https://linux.do/)：交流使用经验、反馈问题与建议。
 
 ## 许可证与资料来源
 
